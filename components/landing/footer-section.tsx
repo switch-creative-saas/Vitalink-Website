@@ -4,7 +4,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import { APP_URL, DEMO_URL, LAUNCHED, SIGNUP_URL, WAITLIST_URL } from "@/lib/site-links";
 import { SectionContainer } from "./section-container";
 import { BackToTopButton } from "./back-to-top-button";
-import { VitaLinkLogo } from "./vitalink-logo";
+import { VitaLinkLogo, WORDMARK_SRC } from "./vitalink-logo";
 
 const footerLinks = {
   Product: [
@@ -33,6 +33,7 @@ const footerLinks = {
 
 const legalLinks = [
   { name: "Privacy Policy", href: "/privacy" },
+  { name: "Delete your account", href: "/delete-account" },
   { name: "Cookie Policy", href: "/cookie-policy" },
   { name: "Terms of Service", href: "/terms" },
 ];
@@ -116,10 +117,8 @@ export function FooterSection() {
           </div>
         </div>
 
-        <div className="mt-16 select-none overflow-hidden" aria-hidden="true">
-          <p className="text-[clamp(4rem,19vw,17rem)] font-normal leading-[0.8] tracking-[-0.06em] text-primary">
-            VitaLink
-          </p>
+        <div className="mt-16 select-none" aria-hidden="true">
+          <img src={WORDMARK_SRC} alt="" width={1412} height={297} className="h-auto w-full" />
         </div>
 
         <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6 text-sm text-muted-foreground lg:flex-row lg:items-center lg:justify-between">

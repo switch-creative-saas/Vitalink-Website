@@ -39,9 +39,10 @@ const plans: Plan[] = [
   {
     name: "Starter",
     tagline: "Small clinics, 1–2 doctors",
-    monthly: 45000,
-    annual: 450000,
+    monthly: 50000,
+    annual: 500000,
     features: [
+      "1 USB card reader and 10 VitaCards included",
       "Up to 5 staff and 500 patients",
       "EMR, appointments and SMS reminders",
       "Invoicing and receipts",
@@ -54,10 +55,11 @@ const plans: Plan[] = [
   {
     name: "Growth",
     tagline: "Hospitals with 3–15 doctors",
-    monthly: 120000,
-    annual: 1200000,
+    monthly: 135000,
+    annual: 1350000,
     highlighted: true,
     features: [
+      "2 USB card readers and 25 VitaCards included",
       "Up to 20 staff, unlimited patients",
       "Full EMR, lab and pharmacy",
       "HMO and insurance claims",
@@ -73,9 +75,10 @@ const plans: Plan[] = [
     name: "Enterprise",
     tagline: "Groups, government and NGOs",
     monthly: null,
-    annual: 3000000,
-    note: "From ₦3,000,000 a year, invoiced annually",
+    annual: 3500000,
+    note: "From ₦3,500,000 a year, invoiced annually",
     features: [
+      "A USB card reader for each branch (up to 5) and VitaCards as agreed",
       "Unlimited staff",
       "Multi-facility management",
       "Full Sentinel surveillance",
@@ -132,7 +135,9 @@ export function PricingSection() {
                   : naira(Math.round(plan.annual / 12));
             const caption =
               plan.note ??
-              (cycle === "monthly" ? "per month" : `per month, billed ${naira(plan.annual)} yearly`);
+              (cycle === "monthly"
+                ? `per month. First payment covers 3 months (${naira((plan.monthly ?? 0) * 3)}); your card readers ship with it`
+                : `per month, billed ${naira(plan.annual)} yearly`);
 
             return (
               <Reveal
@@ -154,7 +159,7 @@ export function PricingSection() {
                 </p>
 
                 <p className="mt-8 text-4xl font-normal tracking-[-0.03em]">{price}</p>
-                <p className={cn("mt-1 min-h-10 text-xs", plan.highlighted ? "text-white/70" : "text-muted-foreground")}>
+                <p className={cn("mt-1 min-h-[3rem] text-xs leading-relaxed", plan.highlighted ? "text-white/70" : "text-muted-foreground")}>
                   {caption}
                 </p>
 
@@ -191,13 +196,17 @@ export function PricingSection() {
           })}
         </div>
 
-        <Reveal className="mt-8 grid gap-3 text-sm text-muted-foreground sm:grid-cols-2">
+        <Reveal className="mt-8 grid gap-3 text-sm text-muted-foreground md:grid-cols-3">
           <p className="rounded-2xl border border-border px-5 py-4">
             <span className="font-medium text-foreground">Sentinel add-on:</span> full surveillance access for Starter
             and Growth at ₦50,000 a month.
           </p>
           <p className="rounded-2xl border border-border px-5 py-4">
-            <span className="font-medium text-foreground">VitaCards:</span> ₦2,500 per card, ordered from your workspace.
+            <span className="font-medium text-foreground">Extra VitaCards:</span> ₦2,500 each, in packs of 100.
+          </p>
+          <p className="rounded-2xl border border-border px-5 py-4">
+            <span className="font-medium text-foreground">Extra card readers:</span> ₦75,000 each, ordered in the
+            workspace when you need them.
           </p>
         </Reveal>
 
