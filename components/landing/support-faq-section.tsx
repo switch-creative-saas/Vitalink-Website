@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: "What is a VitaCard?",
-    a: "An NFC card linked to a patient's record. Tapping it on any NFC phone shows their emergency profile, such as allergies and emergency contacts. The full record only opens with the patient's PIN. Cards are ₦2,500 each, ordered from your workspace.",
+    a: "An NFC card linked to a patient's record. Tapping it on any NFC phone shows their emergency profile, such as allergies and emergency contacts. The full record only opens with the patient's PIN. Cards written on the VitaLink card reader are locked with a password only VitaLink knows, and carry the patient's emergency basics encrypted so VitaLink hospitals can read them offline. Starter includes a USB card reader and 10 cards, Growth two readers and 25 cards; extra cards are ₦2,500 each in packs of 100, and extra readers ₦75,000.",
   },
   {
     q: "How is patient data protected?",
